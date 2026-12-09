@@ -24,11 +24,9 @@
 ![Apache NetBeans](https://img.shields.io/badge/Apache%20NetBeans-1B6AC6?style=for-the-badge&logo=apachenetbeanside&logoColor=white)
 ![SciDavis](https://img.shields.io/badge/SciDavis-3A7DB4?style=for-the-badge)
 
-<div>
-	<a href="https://github.com/HelenaCarvalhoLeal">
-		<img height="267em" src="https://github-readme-stats.vercel.app/api?username=HelenaCarvalhoLeal&show_icons=true&theme=dracula&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage" />
-	</a>
-	<img height="267em" src="https://github-readme-stats.vercel.app/api/top-langs?username=HelenaCarvalhoLeal&layout=compact&theme=dracula&langs_count=8&card_width=320" />
+<div align="center">
+    <img width="49%" src="./github-stats.svg" alt="GitHub Stats" />
+    <img width="49%" src="./github-top-langs.svg" alt="Most Used Languages" />
 </div>
 
 <p align="center">
