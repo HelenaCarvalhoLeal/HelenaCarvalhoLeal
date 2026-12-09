@@ -29,21 +29,26 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: pip install requests matplotlib
+        run: |
+          pip install requests matplotlib
 
       - name: Install cloc
         run: |
           sudo apt-get update
           sudo apt-get install -y cloc
+          cloc --version
 
       - name: Generate activity graph
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          PYTHONUNBUFFERED: "1"
         run: python generate_activity.py
 
       - name: Generate GitHub stats and languages
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_PROFILE_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN != '' }}
+          PYTHONUNBUFFERED: "1"
         run: python generate_stats.py
 
       - name: Commit and push SVG files
@@ -58,4 +63,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore: update GitHub profile cards"
             git push
+          else
+            echo "No changes to commit."
           fi
