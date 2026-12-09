@@ -1,9 +1,11 @@
 
 import os
 import requests
+
 from pathlib import Path
 from html import escape
 from count_languages import get_language_stats
+
 
 USERNAME = "HelenaCarvalhoLeal"
 TOKEN = os.environ["GITHUB_TOKEN"]
@@ -16,6 +18,8 @@ TITLE = "#ff79c6"
 TEXT = "#f8f8f2"
 ICON = "#bd93f9"
 BORDER = "#44475a"
+MUTED = "#a9a9b8"
+WARNING = "#f1fa8c"
 
 
 def graphql(query, variables):
@@ -29,10 +33,11 @@ def graphql(query, variables):
             "query": query,
             "variables": variables
         },
-        timeout=30
+        timeout=60
     )
 
     response.raise_for_status()
+
     result = response.json()
 
     if result.get("errors"):
@@ -59,7 +64,12 @@ query($username: String!) {
       totalCount
     }
     repositoriesContributedTo(
-      contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]
+      contributionTypes: [
+        COMMIT,
+        ISSUE,
+        PULL_REQUEST,
+        REPOSITORY
+      ]
     ) {
       totalCount
     }
@@ -129,25 +139,27 @@ while True:
 
 
 # Analyze source code using cloc
-# Jupyter Notebooks are converted into their actual languages.
-print("Starting source code analysis...")
+print(
+    "Starting source code analysis...",
+    flush=True
+)
 
-languages, language_colors = get_language_stats(
+languages, language_colors, analysis_info = get_language_stats(
     USERNAME,
     TOKEN
 )
 
 total_lines = sum(languages.values())
 
-print(f"Total source code lines: {total_lines:,}")
-print(f"Languages detected: {len(languages)}")
+print(
+    f"Total source code lines: {total_lines:,}",
+    flush=True
+)
 
-for language, lines in sorted(
-    languages.items(),
-    key=lambda item: item[1],
-    reverse=True
-):
-    print(f"{language}: {lines:,} lines")
+print(
+    f"Languages detected: {len(languages)}",
+    flush=True
+)
 
 
 # Shared SVG structure
@@ -165,6 +177,7 @@ def create_svg(width, height, title, content):
         stroke="{BORDER}"/>
 
   <g font-family="Segoe UI, Arial, sans-serif">
+
     <text x="25" y="36"
           font-size="19"
           font-weight="600"
@@ -173,13 +186,16 @@ def create_svg(width, height, title, content):
     </text>
 
     {content}
+
   </g>
+
 </svg>
 """
 
 
 # Generate statistics card
 total_prs = user["pullRequests"]["totalCount"]
+
 merged_prs = user["mergedPRs"]["totalCount"]
 
 merge_rate = (
@@ -189,6 +205,10 @@ merge_rate = (
 
 contributions = user["contributionsCollection"]
 
+total_contributions = contributions[
+    "contributionCalendar"
+]["totalContributions"]
+
 stats = [
     (
         "Total Stars Earned",
@@ -196,9 +216,7 @@ stats = [
     ),
     (
         "Contributions (Last 12 Months)",
-        contributions["contributionCalendar"][
-            "totalContributions"
-        ]
+        total_contributions
     ),
     (
         "Total Pull Requests",
@@ -247,16 +265,20 @@ for i, (label, value) in enumerate(stats):
     )
 
     stats_content += f"""
-    <circle cx="29" cy="{y - 5}"
-            r="4" fill="{ICON}"/>
+    <circle cx="29"
+            cy="{y - 5}"
+            r="4"
+            fill="{ICON}"/>
 
-    <text x="43" y="{y}"
+    <text x="43"
+          y="{y}"
           font-size="13"
           fill="{TEXT}">
       {escape(label)}
     </text>
 
-    <text x="390" y="{y}"
+    <text x="390"
+          y="{y}"
           font-size="13"
           font-weight="600"
           text-anchor="end"
@@ -265,9 +287,24 @@ for i, (label, value) in enumerate(stats):
     </text>
     """
 
+scope_label = (
+    "Authorized public and private data"
+    if analysis_info["includes_private"]
+    else "Public data only"
+)
+
+stats_content += f"""
+<text x="25"
+      y="318"
+      font-size="11"
+      fill="{MUTED}">
+  {escape(scope_label)}
+</text>
+"""
+
 stats_svg = create_svg(
     420,
-    310,
+    355,
     "Helena's GitHub Stats",
     stats_content
 )
@@ -291,22 +328,31 @@ current_x = bar_x
 
 if total_lines > 0:
 
-    # Background for remaining languages
+    # Background represents remaining languages
     langs_content += f"""
-    <rect x="{bar_x}" y="{bar_y}"
-          width="{bar_width}" height="{bar_height}"
-          rx="5" fill="{BORDER}"/>
+    <rect x="{bar_x}"
+          y="{bar_y}"
+          width="{bar_width}"
+          height="{bar_height}"
+          rx="5"
+          fill="{BORDER}"/>
     """
 
     # Stacked language bar
     for name, lines in top_languages:
 
         width = lines / total_lines * bar_width
-        color = language_colors.get(name, "#858585")
+
+        color = language_colors.get(
+            name,
+            "#858585"
+        )
 
         langs_content += f"""
-        <rect x="{current_x:.2f}" y="{bar_y}"
-              width="{width:.2f}" height="{bar_height}"
+        <rect x="{current_x:.2f}"
+              y="{bar_y}"
+              width="{width:.2f}"
+              height="{bar_height}"
               fill="{color}"/>
         """
 
@@ -316,21 +362,29 @@ if total_lines > 0:
     for i, (name, lines) in enumerate(top_languages):
 
         percentage = lines / total_lines * 100
-        color = language_colors.get(name, "#858585")
+
+        color = language_colors.get(
+            name,
+            "#858585"
+        )
 
         y = 100 + i * 23
 
         langs_content += f"""
-        <circle cx="32" cy="{y - 5}"
-                r="5" fill="{color}"/>
+        <circle cx="32"
+                cy="{y - 5}"
+                r="5"
+                fill="{color}"/>
 
-        <text x="47" y="{y}"
+        <text x="47"
+              y="{y}"
               font-size="13"
               fill="{TEXT}">
           {escape(name)}
         </text>
 
-        <text x="390" y="{y}"
+        <text x="390"
+              y="{y}"
               font-size="13"
               text-anchor="end"
               fill="{TEXT}">
@@ -347,23 +401,71 @@ if total_lines > 0:
     if others > 0.005:
 
         langs_content += f"""
-        <text x="25" y="282"
-              font-size="11" fill="{TEXT}">
+        <text x="25"
+              y="282"
+              font-size="11"
+              fill="{MUTED}">
           Other languages: {others:.2f}%
         </text>
         """
 
     langs_content += f"""
-    <text x="25" y="299"
-          font-size="11" fill="{TEXT}">
+    <text x="25"
+          y="300"
+          font-size="11"
+          fill="{TEXT}">
       Total source lines: {total_lines:,}
+    </text>
+    """
+
+    analyzed = analysis_info["analyzed"]
+    skipped = analysis_info["skipped"]
+
+    total_eligible = analyzed + skipped
+
+    coverage_label = (
+        f"Repositories analyzed: "
+        f"{analyzed}/{total_eligible}"
+    )
+
+    langs_content += f"""
+    <text x="25"
+          y="317"
+          font-size="11"
+          fill="{MUTED}">
+      {escape(coverage_label)}
+    </text>
+    """
+
+    if analysis_info["partial"]:
+
+        footer = "Partial analysis - some data excluded"
+        footer_color = WARNING
+
+    elif analysis_info["includes_private"]:
+
+        footer = "Includes authorized private data"
+        footer_color = MUTED
+
+    else:
+
+        footer = "Public repositories only"
+        footer_color = MUTED
+
+    langs_content += f"""
+    <text x="25"
+          y="335"
+          font-size="11"
+          fill="{footer_color}">
+      {escape(footer)}
     </text>
     """
 
 else:
 
     langs_content = f"""
-    <text x="25" y="100"
+    <text x="25"
+          y="100"
           font-size="14"
           fill="{TEXT}">
       No language data available.
@@ -372,13 +474,13 @@ else:
 
 langs_svg = create_svg(
     420,
-    310,
+    355,
     "Languages by Lines of Code",
     langs_content
 )
 
 
-# Save both cards
+# Save SVG files
 Path("github-stats.svg").write_text(
     stats_svg,
     encoding="utf-8"
@@ -389,5 +491,12 @@ Path("github-top-langs.svg").write_text(
     encoding="utf-8"
 )
 
-print("GitHub stats generated successfully!")
-print("GitHub top languages generated successfully!")
+print(
+    "GitHub stats generated successfully!",
+    flush=True
+)
+
+print(
+    "GitHub top languages generated successfully!",
+    flush=True
+)
