@@ -1,17 +1,21 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="420" height="355"
-     viewBox="0 0 420 355">
+     width="520"
+     height="355"
+     viewBox="0 0 520 355">
 
-  <rect x="0.5" y="0.5"
-        width="419" height="354"
+  <rect x="0.5"
+        y="0.5"
+        width="519"
+        height="354"
         rx="8"
         fill="#282a36"
         stroke="#44475a"/>
 
   <g font-family="Segoe UI, Arial, sans-serif">
 
-    <text x="25" y="36"
+    <text x="25"
+          y="36"
           font-size="19"
           font-weight="600"
           fill="#ff79c6">
@@ -19,6 +23,7 @@
     </text>
 
     
+
     <circle cx="29"
             cy="63"
             r="4"
@@ -31,7 +36,7 @@
       Total Stars Earned
     </text>
 
-    <text x="390"
+    <text x="320"
           y="68"
           font-size="13"
           font-weight="600"
@@ -39,7 +44,9 @@
           fill="#f8f8f2">
       3
     </text>
+
     
+
     <circle cx="29"
             cy="86"
             r="4"
@@ -52,15 +59,17 @@
       Contributions (Last 12 Months)
     </text>
 
-    <text x="390"
+    <text x="320"
           y="91"
           font-size="13"
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      585
+      588
     </text>
+
     
+
     <circle cx="29"
             cy="109"
             r="4"
@@ -73,7 +82,7 @@
       Total Pull Requests
     </text>
 
-    <text x="390"
+    <text x="320"
           y="114"
           font-size="13"
           font-weight="600"
@@ -81,7 +90,9 @@
           fill="#f8f8f2">
       4
     </text>
+
     
+
     <circle cx="29"
             cy="132"
             r="4"
@@ -94,7 +105,7 @@
       Total Issues
     </text>
 
-    <text x="390"
+    <text x="320"
           y="137"
           font-size="13"
           font-weight="600"
@@ -102,7 +113,9 @@
           fill="#f8f8f2">
       3
     </text>
+
     
+
     <circle cx="29"
             cy="155"
             r="4"
@@ -115,7 +128,7 @@
       PR Reviews (Last 12 Months)
     </text>
 
-    <text x="390"
+    <text x="320"
           y="160"
           font-size="13"
           font-weight="600"
@@ -123,7 +136,9 @@
           fill="#f8f8f2">
       2
     </text>
+
     
+
     <circle cx="29"
             cy="178"
             r="4"
@@ -136,7 +151,7 @@
       Merged Pull Requests
     </text>
 
-    <text x="390"
+    <text x="320"
           y="183"
           font-size="13"
           font-weight="600"
@@ -144,7 +159,9 @@
           fill="#f8f8f2">
       4
     </text>
+
     
+
     <circle cx="29"
             cy="201"
             r="4"
@@ -157,7 +174,7 @@
       PR Merge Rate
     </text>
 
-    <text x="390"
+    <text x="320"
           y="206"
           font-size="13"
           font-weight="600"
@@ -165,7 +182,9 @@
           fill="#f8f8f2">
       100.0%
     </text>
+
     
+
     <circle cx="29"
             cy="224"
             r="4"
@@ -178,7 +197,7 @@
       Contributed Repositories
     </text>
 
-    <text x="390"
+    <text x="320"
           y="229"
           font-size="13"
           font-weight="600"
@@ -186,7 +205,9 @@
           fill="#f8f8f2">
       4
     </text>
+
     
+
     <circle cx="29"
             cy="247"
             r="4"
@@ -199,7 +220,7 @@
       Accessible Non-Fork Repositories
     </text>
 
-    <text x="390"
+    <text x="320"
           y="252"
           font-size="13"
           font-weight="600"
@@ -207,7 +228,9 @@
           fill="#f8f8f2">
       28
     </text>
+
     
+
     <circle cx="29"
             cy="270"
             r="4"
@@ -220,7 +243,7 @@
       Followers
     </text>
 
-    <text x="390"
+    <text x="320"
           y="275"
           font-size="13"
           font-weight="600"
@@ -228,13 +251,75 @@
           fill="#f8f8f2">
       28
     </text>
+
     
+
+    <!-- Rank circle background -->
+    <circle
+        cx="422"
+        cy="173"
+        r="57"
+        fill="none"
+        stroke="#ff79c6"
+        stroke-opacity="0.17"
+        stroke-width="8"
+    />
+
+    <!-- Rank circle progress -->
+    <circle
+        cx="422"
+        cy="173"
+        r="57"
+        fill="none"
+        stroke="#ff79c6"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-dasharray="358.1416"
+        stroke-dashoffset="259.6893"
+        transform="rotate(-90 422 173)"
+    />
+
+    <!-- Rank letter -->
+    <text
+        x="422"
+        y="185"
+        font-size="39"
+        font-weight="700"
+        text-anchor="middle"
+        fill="#f8f8f2">
+        B-
+    </text>
+
+    <!-- Rank label -->
+    <text
+        x="422"
+        y="257"
+        font-size="12"
+        font-weight="600"
+        text-anchor="middle"
+        fill="#a9a9b8">
+        Activity Rank
+    </text>
+
+    <!-- Methodology label -->
+    <text
+        x="422"
+        y="274"
+        font-size="9"
+        text-anchor="middle"
+        fill="#a9a9b8">
+        Readme Stats model
+    </text>
+
+    
+
 <text x="25"
       y="318"
       font-size="11"
       fill="#a9a9b8">
   Authorized public and private data
 </text>
+
 
 
   </g>

@@ -1,17 +1,21 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="420" height="355"
-     viewBox="0 0 420 355">
+     width="520"
+     height="355"
+     viewBox="0 0 520 355">
 
-  <rect x="0.5" y="0.5"
-        width="419" height="354"
+  <rect x="0.5"
+        y="0.5"
+        width="519"
+        height="354"
         rx="8"
         fill="#282a36"
         stroke="#44475a"/>
 
   <g font-family="Segoe UI, Arial, sans-serif">
 
-    <text x="25" y="36"
+    <text x="25"
+          y="36"
           font-size="19"
           font-weight="600"
           fill="#ff79c6">
@@ -19,61 +23,80 @@
     </text>
 
     
+
     <rect x="25"
           y="60"
-          width="370"
+          width="470"
           height="12"
           rx="5"
           fill="#44475a"/>
+
     
+
         <rect x="25.00"
               y="60"
-              width="116.39"
+              width="147.85"
               height="12"
               fill="#3572A5"/>
+
         
-        <rect x="141.39"
+
+        <rect x="172.85"
               y="60"
-              width="61.21"
+              width="77.75"
               height="12"
               fill="#563d7c"/>
+
         
-        <rect x="202.60"
+
+        <rect x="250.59"
               y="60"
-              width="52.71"
+              width="66.95"
               height="12"
               fill="#41b883"/>
+
         
-        <rect x="255.30"
+
+        <rect x="317.54"
               y="60"
-              width="47.01"
+              width="59.72"
               height="12"
               fill="#3178c6"/>
+
         
-        <rect x="302.31"
+
+        <rect x="377.26"
               y="60"
-              width="37.17"
+              width="47.22"
               height="12"
               fill="#f1e05a"/>
+
         
-        <rect x="339.49"
+
+        <rect x="424.48"
               y="60"
-              width="35.36"
+              width="44.92"
               height="12"
               fill="#e34c26"/>
+
         
-        <rect x="374.85"
+
+        <rect x="469.40"
               y="60"
-              width="10.81"
+              width="13.73"
               height="12"
               fill="#b07219"/>
+
         
-        <rect x="385.65"
+
+        <rect x="483.12"
               y="60"
-              width="2.83"
+              width="3.59"
               height="12"
               fill="#858585"/>
+
         
+
         <circle cx="32"
                 cy="95"
                 r="5"
@@ -86,14 +109,16 @@
           Python
         </text>
 
-        <text x="390"
+        <text x="495"
               y="100"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           31.46%
         </text>
+
         
+
         <circle cx="32"
                 cy="118"
                 r="5"
@@ -106,14 +131,16 @@
           CSS
         </text>
 
-        <text x="390"
+        <text x="495"
               y="123"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           16.54%
         </text>
+
         
+
         <circle cx="32"
                 cy="141"
                 r="5"
@@ -126,14 +153,16 @@
           Vue
         </text>
 
-        <text x="390"
+        <text x="495"
               y="146"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           14.24%
         </text>
+
         
+
         <circle cx="32"
                 cy="164"
                 r="5"
@@ -146,14 +175,16 @@
           TypeScript
         </text>
 
-        <text x="390"
+        <text x="495"
               y="169"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           12.71%
         </text>
+
         
+
         <circle cx="32"
                 cy="187"
                 r="5"
@@ -166,14 +197,16 @@
           JavaScript
         </text>
 
-        <text x="390"
+        <text x="495"
               y="192"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           10.05%
         </text>
+
         
+
         <circle cx="32"
                 cy="210"
                 r="5"
@@ -186,14 +219,16 @@
           HTML
         </text>
 
-        <text x="390"
+        <text x="495"
               y="215"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           9.56%
         </text>
+
         
+
         <circle cx="32"
                 cy="233"
                 r="5"
@@ -206,14 +241,16 @@
           Java
         </text>
 
-        <text x="390"
+        <text x="495"
               y="238"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           2.92%
         </text>
+
         
+
         <circle cx="32"
                 cy="256"
                 r="5"
@@ -226,41 +263,50 @@
           JSX
         </text>
 
-        <text x="390"
+        <text x="495"
               y="261"
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
           0.76%
         </text>
+
         
+
         <text x="25"
               y="282"
               font-size="11"
               fill="#a9a9b8">
           Other languages: 1.76%
         </text>
+
         
+
     <text x="25"
           y="300"
           font-size="11"
           fill="#f8f8f2">
       Total source lines: 38,351
     </text>
+
     
+
     <text x="25"
           y="317"
           font-size="11"
           fill="#a9a9b8">
       Repositories analyzed: 25/27
     </text>
+
     
+
     <text x="25"
           y="335"
           font-size="11"
           fill="#f1fa8c">
       Partial analysis - some data excluded
     </text>
+
     
 
   </g>
