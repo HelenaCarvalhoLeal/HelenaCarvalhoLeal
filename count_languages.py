@@ -1,9 +1,11 @@
 
 import io
 import json
+import os
 import subprocess
 import tempfile
 import zipfile
+
 from pathlib import Path
 from collections import defaultdict
 
@@ -28,6 +30,11 @@ EXCLUDED_DIRS = {
     ".vscode",
     "site-packages",
     "third_party",
+    "external",
+    "bower_components",
+    ".next",
+    ".nuxt",
+    ".cache",
 }
 
 EXCLUDED_FILES = {
@@ -46,8 +53,11 @@ EXCLUDED_FILES = {
 
 NOTEBOOK_EXTENSIONS = {
     "python": ".py",
+    "python2": ".py",
     "python3": ".py",
+    "ipython": ".py",
     "r": ".r",
+    "ir": ".r",
     "julia": ".jl",
     "javascript": ".js",
     "typescript": ".ts",
@@ -56,8 +66,11 @@ NOTEBOOK_EXTENSIONS = {
     "bash": ".sh",
     "shell": ".sh",
     "matlab": ".m",
+    "octave": ".m",
     "c++": ".cpp",
     "c": ".c",
+    "rust": ".rs",
+    "go": ".go",
 }
 
 LANGUAGE_COLORS = {
@@ -78,10 +91,19 @@ LANGUAGE_COLORS = {
     "Rust": "#dea584",
     "Ruby": "#701516",
     "Bourne Shell": "#89e051",
+    "Bourne Again Shell": "#89e051",
     "MATLAB": "#e16737",
     "Scala": "#c22d40",
     "SCSS": "#c6538c",
+    "Sass": "#a53b70",
     "TeX": "#3D6117",
+    "LaTeX": "#3D6117",
+    "Vuejs Component": "#41b883",
+    "Kotlin": "#A97BFF",
+    "Swift": "#F05138",
+    "Dart": "#00B4AB",
+    "Perl": "#0298c3",
+    "Lua": "#000080",
 }
 
 NON_CODE_LANGUAGES = {
@@ -97,8 +119,23 @@ NON_CODE_LANGUAGES = {
     "Jupyter Notebook",
 }
 
+LANGUAGE_ALIASES = {
+    "Bourne Again Shell": "Bourne Shell",
+    "Vuejs Component": "Vue",
+    "TeX": "LaTeX",
+}
+
+LANGUAGE_COLORS["Vue"] = "#41b883"
+
+MAX_ARCHIVE_SIZE = 500 * 1024 * 1024
+MAX_FILE_SIZE = 20 * 1024 * 1024
+
+DOWNLOAD_TIMEOUT = 300
+CLOC_TIMEOUT = 300
+
 
 def notebook_to_source(raw):
+
     notebook = json.loads(raw.decode("utf-8-sig"))
 
     metadata = notebook.get("metadata", {})
@@ -108,9 +145,17 @@ def notebook_to_source(raw):
         or metadata.get("kernelspec", {}).get("language")
         or metadata.get("kernelspec", {}).get("name")
         or ""
-    ).lower()
+    ).lower().strip()
 
     extension = NOTEBOOK_EXTENSIONS.get(language)
+
+    if extension is None:
+
+        if language.startswith("python"):
+            extension = ".py"
+
+        elif language.startswith("julia"):
+            extension = ".jl"
 
     if extension is None:
         return None, None
@@ -126,6 +171,9 @@ def notebook_to_source(raw):
 
         if isinstance(source, list):
             source = "".join(source)
+
+        if not isinstance(source, str):
+            continue
 
         if source.strip():
             code_cells.append(source)
@@ -145,7 +193,15 @@ def should_ignore(path):
         return True
 
     if path.name.lower().endswith(
-        (".min.js", ".min.css", ".map", ".lock")
+        (
+            ".min.js",
+            ".min.css",
+            ".map",
+            ".lock",
+            ".bundle.js",
+            ".generated.js",
+            ".generated.ts",
+        )
     ):
         return True
 
@@ -156,20 +212,21 @@ def analyze_archive(content):
 
     counts = defaultdict(int)
 
+    skipped_files = 0
+
     with tempfile.TemporaryDirectory() as temp_dir:
 
         root = Path(temp_dir)
 
-        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        with zipfile.ZipFile(content) as archive:
 
-            # Prevent excessively large archives.
             total_size = sum(
                 item.file_size
                 for item in archive.infolist()
             )
 
-            if total_size > 500 * 1024 * 1024:
-                raise RuntimeError("Archive exceeds size limit.")
+            if total_size > MAX_ARCHIVE_SIZE:
+                raise RuntimeError("archive_size_limit")
 
             for item in archive.infolist():
 
@@ -187,12 +244,14 @@ def analyze_archive(content):
                     relative.is_absolute()
                     or ".." in relative.parts
                 ):
+                    skipped_files += 1
                     continue
 
                 if should_ignore(relative):
                     continue
 
-                if item.file_size > 20 * 1024 * 1024:
+                if item.file_size > MAX_FILE_SIZE:
+                    skipped_files += 1
                     continue
 
                 raw = archive.read(item)
@@ -200,11 +259,21 @@ def analyze_archive(content):
                 if relative.suffix.lower() == ".ipynb":
 
                     try:
-                        extension, source = notebook_to_source(raw)
-                    except (ValueError, UnicodeError):
+
+                        extension, source = notebook_to_source(
+                            raw
+                        )
+
+                    except (ValueError, UnicodeError, TypeError):
+
+                        skipped_files += 1
                         continue
 
-                    if not extension or not source:
+                    if extension is None:
+                        skipped_files += 1
+                        continue
+
+                    if not source:
                         continue
 
                     destination = root / relative.with_name(
@@ -242,26 +311,31 @@ def analyze_archive(content):
             capture_output=True,
             text=True,
             check=True,
-            timeout=180
+            timeout=CLOC_TIMEOUT
         )
 
         if not process.stdout.strip():
-            return counts
+            return counts, skipped_files
 
         result = json.loads(process.stdout)
 
         for language, values in result.items():
 
-            if language in {
-                "header",
-                "SUM"
-            } | NON_CODE_LANGUAGES:
+            if language in (
+                {"header", "SUM"} | NON_CODE_LANGUAGES
+            ):
                 continue
 
             if isinstance(values, dict):
-                counts[language] += values.get("code", 0)
 
-    return counts
+                normalized = LANGUAGE_ALIASES.get(
+                    language,
+                    language
+                )
+
+                counts[normalized] += values.get("code", 0)
+
+    return counts, skipped_files
 
 
 def get_language_stats(username, token):
@@ -273,27 +347,56 @@ def get_language_stats(username, token):
         "Accept": "application/vnd.github+json",
     })
 
-    repositories = []
+    has_pat = (
+        os.environ.get("HAS_PROFILE_TOKEN", "false")
+        .lower() == "true"
+    )
 
-    if token.startswith("ghs_"):
-        url = f"https://api.github.com/users/{username}/repos"
-    
-        params = {
-            "per_page": 100,
-            "type": "owner",
-        }
-    else:
+    if has_pat:
+
+        print(
+            "Mode: authorized public and private repositories",
+            flush=True
+        )
+
         url = "https://api.github.com/user/repos"
-    
+
         params = {
             "per_page": 100,
             "visibility": "all",
             "affiliation": "owner",
         }
 
+        listing_session = session
+
+    else:
+
+        print(
+            "Mode: public repositories only",
+            flush=True
+        )
+
+        url = (
+            "https://api.github.com/users/"
+            f"{username}/repos"
+        )
+
+        params = {
+            "per_page": 100,
+            "type": "owner",
+        }
+
+        listing_session = requests.Session()
+
+        listing_session.headers.update({
+            "Accept": "application/vnd.github+json",
+        })
+
+    repositories = []
+
     while url:
 
-        response = session.get(
+        response = listing_session.get(
             url,
             params=params,
             timeout=60
@@ -309,9 +412,7 @@ def get_language_stats(username, token):
 
         params = None
 
-    totals = defaultdict(int)
-    analyzed = 0
-    skipped = 0
+    eligible = []
 
     for repo in repositories:
 
@@ -324,9 +425,35 @@ def get_language_stats(username, token):
         if repo["size"] == 0:
             continue
 
-        # Avoid counting the profile automation itself.
         if repo["name"].lower() == username.lower():
             continue
+
+        eligible.append(repo)
+
+    totals = defaultdict(int)
+
+    analyzed = 0
+    skipped = 0
+    total_skipped_files = 0
+
+    print(
+        f"Eligible repositories: {len(eligible)}",
+        flush=True
+    )
+
+    for index, repo in enumerate(eligible, start=1):
+
+        repo_label = (
+            "[Private repository]"
+            if repo.get("private")
+            else repo["name"]
+        )
+
+        print(
+            f"[{index}/{len(eligible)}] "
+            f"Analyzing {repo_label}",
+            flush=True
+        )
 
         archive_url = (
             "https://api.github.com/repos/"
@@ -335,19 +462,57 @@ def get_language_stats(username, token):
 
         try:
 
-            response = session.get(
-                archive_url,
-                timeout=180
+            download_session = (
+                session
+                if repo.get("private")
+                else listing_session
             )
 
-            response.raise_for_status()
+            with tempfile.TemporaryFile() as archive_file:
 
-            counts = analyze_archive(response.content)
+                with download_session.get(
+                    archive_url,
+                    timeout=DOWNLOAD_TIMEOUT,
+                    stream=True
+                ) as response:
+
+                    response.raise_for_status()
+
+                    downloaded = 0
+
+                    for chunk in response.iter_content(
+                        chunk_size=1024 * 1024
+                    ):
+
+                        if not chunk:
+                            continue
+
+                        downloaded += len(chunk)
+
+                        if downloaded > MAX_ARCHIVE_SIZE:
+                            raise RuntimeError(
+                                "archive_size_limit"
+                            )
+
+                        archive_file.write(chunk)
+
+                archive_file.seek(0)
+
+                counts, skipped_files = analyze_archive(
+                    archive_file
+                )
 
             for language, lines in counts.items():
                 totals[language] += lines
 
             analyzed += 1
+
+            total_skipped_files += skipped_files
+
+            print(
+                "Repository analyzed successfully.",
+                flush=True
+            )
 
         except (
             requests.RequestException,
@@ -355,17 +520,95 @@ def get_language_stats(username, token):
             ValueError,
             zipfile.BadZipFile,
             subprocess.SubprocessError,
-        ):
+            OSError,
+        ) as exc:
+
             skipped += 1
 
-    # Do not expose private repository names in logs.
-    print(f"Repositories analyzed: {analyzed}")
-    print(f"Repositories skipped: {skipped}")
+            print(
+                f"WARNING: Could not analyze {repo_label}",
+                flush=True
+            )
 
-    if not totals or skipped:
+            print(
+                f"Error type: {type(exc).__name__}",
+                flush=True
+            )
+
+            if isinstance(exc, requests.HTTPError):
+
+                if exc.response is not None:
+
+                    print(
+                        f"HTTP status: {exc.response.status_code}",
+                        flush=True
+                    )
+
+            elif isinstance(exc, subprocess.TimeoutExpired):
+
+                print(
+                    "Reason: cloc execution timeout",
+                    flush=True
+                )
+
+            elif isinstance(exc, requests.Timeout):
+
+                print(
+                    "Reason: download timeout",
+                    flush=True
+                )
+
+            elif (
+                isinstance(exc, RuntimeError)
+                and str(exc) == "archive_size_limit"
+            ):
+
+                print(
+                    "Reason: archive exceeds size limit",
+                    flush=True
+                )
+
+            elif isinstance(exc, subprocess.CalledProcessError):
+
+                print(
+                    f"cloc exit code: {exc.returncode}",
+                    flush=True
+                )
+
+    print("-" * 40, flush=True)
+
+    print(
+        f"Repositories analyzed: {analyzed}",
+        flush=True
+    )
+
+    print(
+        f"Repositories skipped: {skipped}",
+        flush=True
+    )
+
+    print(
+        f"Files skipped: {total_skipped_files}",
+        flush=True
+    )
+
+    totals = {
+        language: lines
+        for language, lines in totals.items()
+        if lines > 0
+    }
+
+    if not totals:
+
         raise RuntimeError(
-            "Language analysis incomplete. "
-            "Check repository access and size limits."
+            "No source code could be analyzed."
+        )
+
+    if skipped or total_skipped_files:
+
+        print(
+            "WARNING: Language statistics are partial.",
+            flush=True
         )
 
     colors = {
@@ -376,4 +619,12 @@ def get_language_stats(username, token):
         for language in totals
     }
 
-    return dict(totals), colors
+    analysis_info = {
+        "analyzed": analyzed,
+        "skipped": skipped,
+        "skipped_files": total_skipped_files,
+        "includes_private": has_pat,
+        "partial": bool(skipped or total_skipped_files),
+    }
+
+    return totals, colors, analysis_info
