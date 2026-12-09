@@ -28,7 +28,7 @@ jobs:
 
       - name: Generate activity graph
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python generate_activity.py
 
       - name: Generate GitHub stats and languages
