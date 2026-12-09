@@ -1,15 +1,16 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="420" height="310"
-     viewBox="0 0 420 310">
+     width="420" height="355"
+     viewBox="0 0 420 355">
 
   <rect x="0.5" y="0.5"
-        width="419" height="309"
+        width="419" height="354"
         rx="8"
         fill="#282a36"
         stroke="#44475a"/>
 
   <g font-family="Segoe UI, Arial, sans-serif">
+
     <text x="25" y="36"
           font-size="19"
           font-weight="600"
@@ -18,16 +19,20 @@
     </text>
 
     
-    <circle cx="29" cy="63"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="63"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="68"
+    <text x="43"
+          y="68"
           font-size="13"
           fill="#f8f8f2">
       Total Stars Earned
     </text>
 
-    <text x="390" y="68"
+    <text x="390"
+          y="68"
           font-size="13"
           font-weight="600"
           text-anchor="end"
@@ -35,50 +40,62 @@
       3
     </text>
     
-    <circle cx="29" cy="86"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="86"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="91"
+    <text x="43"
+          y="91"
           font-size="13"
           fill="#f8f8f2">
       Contributions (Last 12 Months)
     </text>
 
-    <text x="390" y="91"
+    <text x="390"
+          y="91"
           font-size="13"
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      581
+      585
     </text>
     
-    <circle cx="29" cy="109"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="109"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="114"
+    <text x="43"
+          y="114"
           font-size="13"
           fill="#f8f8f2">
       Total Pull Requests
     </text>
 
-    <text x="390" y="114"
+    <text x="390"
+          y="114"
           font-size="13"
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      3
+      4
     </text>
     
-    <circle cx="29" cy="132"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="132"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="137"
+    <text x="43"
+          y="137"
           font-size="13"
           fill="#f8f8f2">
       Total Issues
     </text>
 
-    <text x="390" y="137"
+    <text x="390"
+          y="137"
           font-size="13"
           font-weight="600"
           text-anchor="end"
@@ -86,16 +103,20 @@
       3
     </text>
     
-    <circle cx="29" cy="155"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="155"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="160"
+    <text x="43"
+          y="160"
           font-size="13"
           fill="#f8f8f2">
       PR Reviews (Last 12 Months)
     </text>
 
-    <text x="390" y="160"
+    <text x="390"
+          y="160"
           font-size="13"
           font-weight="600"
           text-anchor="end"
@@ -103,33 +124,41 @@
       2
     </text>
     
-    <circle cx="29" cy="178"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="178"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="183"
+    <text x="43"
+          y="183"
           font-size="13"
           fill="#f8f8f2">
       Merged Pull Requests
     </text>
 
-    <text x="390" y="183"
+    <text x="390"
+          y="183"
           font-size="13"
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      3
+      4
     </text>
     
-    <circle cx="29" cy="201"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="201"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="206"
+    <text x="43"
+          y="206"
           font-size="13"
           fill="#f8f8f2">
       PR Merge Rate
     </text>
 
-    <text x="390" y="206"
+    <text x="390"
+          y="206"
           font-size="13"
           font-weight="600"
           text-anchor="end"
@@ -137,50 +166,41 @@
       100.0%
     </text>
     
-    <circle cx="29" cy="224"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="224"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="229"
+    <text x="43"
+          y="229"
           font-size="13"
           fill="#f8f8f2">
       Contributed Repositories
     </text>
 
-    <text x="390" y="229"
+    <text x="390"
+          y="229"
           font-size="13"
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      3
+      4
     </text>
     
-    <circle cx="29" cy="247"
-            r="4" fill="#bd93f9"/>
+    <circle cx="29"
+            cy="247"
+            r="4"
+            fill="#bd93f9"/>
 
-    <text x="43" y="252"
+    <text x="43"
+          y="252"
           font-size="13"
           fill="#f8f8f2">
-      Public Non-Fork Repositories
+      Accessible Non-Fork Repositories
     </text>
 
-    <text x="390" y="252"
-          font-size="13"
-          font-weight="600"
-          text-anchor="end"
-          fill="#f8f8f2">
-      17
-    </text>
-    
-    <circle cx="29" cy="270"
-            r="4" fill="#bd93f9"/>
-
-    <text x="43" y="275"
-          font-size="13"
-          fill="#f8f8f2">
-      Followers
-    </text>
-
-    <text x="390" y="275"
+    <text x="390"
+          y="252"
           font-size="13"
           font-weight="600"
           text-anchor="end"
@@ -188,5 +208,35 @@
       28
     </text>
     
+    <circle cx="29"
+            cy="270"
+            r="4"
+            fill="#bd93f9"/>
+
+    <text x="43"
+          y="275"
+          font-size="13"
+          fill="#f8f8f2">
+      Followers
+    </text>
+
+    <text x="390"
+          y="275"
+          font-size="13"
+          font-weight="600"
+          text-anchor="end"
+          fill="#f8f8f2">
+      28
+    </text>
+    
+<text x="25"
+      y="318"
+      font-size="11"
+      fill="#a9a9b8">
+  Authorized public and private data
+</text>
+
+
   </g>
+
 </svg>
