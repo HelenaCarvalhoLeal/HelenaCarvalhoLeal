@@ -1,0 +1,191 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="420" height="310"
+     viewBox="0 0 420 310">
+
+  <rect x="0.5" y="0.5"
+        width="419" height="309"
+        rx="8"
+        fill="#282a36"
+        stroke="#44475a"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="25" y="36"
+          font-size="19"
+          font-weight="600"
+          fill="#ff79c6">
+      Most Used Languages
+    </text>
+
+    
+    <rect x="25" y="60"
+          width="370" height="12"
+          rx="5" fill="#44475a"/>
+    
+        <rect x="25.00" y="60"
+              width="272.52" height="12"
+              fill="#DA5B0B"/>
+        
+        <rect x="297.52" y="60"
+              width="56.34" height="12"
+              fill="#4F5D95"/>
+        
+        <rect x="353.86" y="60"
+              width="26.74" height="12"
+              fill="#f1e05a"/>
+        
+        <rect x="380.60" y="60"
+              width="12.21" height="12"
+              fill="#663399"/>
+        
+        <rect x="392.81" y="60"
+              width="0.73" height="12"
+              fill="#878787"/>
+        
+        <rect x="393.54" y="60"
+              width="0.50" height="12"
+              fill="#c6538c"/>
+        
+        <rect x="394.04" y="60"
+              width="0.33" height="12"
+              fill="#3572A5"/>
+        
+        <rect x="394.37" y="60"
+              width="0.33" height="12"
+              fill="#e34c26"/>
+        
+        <circle cx="32" cy="95"
+                r="5" fill="#DA5B0B"/>
+
+        <text x="47" y="100"
+              font-size="13"
+              fill="#f8f8f2">
+          Jupyter Notebook
+        </text>
+
+        <text x="390" y="100"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          73.65%
+        </text>
+        
+        <circle cx="32" cy="118"
+                r="5" fill="#4F5D95"/>
+
+        <text x="47" y="123"
+              font-size="13"
+              fill="#f8f8f2">
+          PHP
+        </text>
+
+        <text x="390" y="123"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          15.23%
+        </text>
+        
+        <circle cx="32" cy="141"
+                r="5" fill="#f1e05a"/>
+
+        <text x="47" y="146"
+              font-size="13"
+              fill="#f8f8f2">
+          JavaScript
+        </text>
+
+        <text x="390" y="146"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          7.23%
+        </text>
+        
+        <circle cx="32" cy="164"
+                r="5" fill="#663399"/>
+
+        <text x="47" y="169"
+              font-size="13"
+              fill="#f8f8f2">
+          CSS
+        </text>
+
+        <text x="390" y="169"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          3.30%
+        </text>
+        
+        <circle cx="32" cy="187"
+                r="5" fill="#878787"/>
+
+        <text x="47" y="192"
+              font-size="13"
+              fill="#f8f8f2">
+          Hack
+        </text>
+
+        <text x="390" y="192"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          0.20%
+        </text>
+        
+        <circle cx="32" cy="210"
+                r="5" fill="#c6538c"/>
+
+        <text x="47" y="215"
+              font-size="13"
+              fill="#f8f8f2">
+          SCSS
+        </text>
+
+        <text x="390" y="215"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          0.13%
+        </text>
+        
+        <circle cx="32" cy="233"
+                r="5" fill="#3572A5"/>
+
+        <text x="47" y="238"
+              font-size="13"
+              fill="#f8f8f2">
+          Python
+        </text>
+
+        <text x="390" y="238"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          0.09%
+        </text>
+        
+        <circle cx="32" cy="256"
+                r="5" fill="#e34c26"/>
+
+        <text x="47" y="261"
+              font-size="13"
+              fill="#f8f8f2">
+          HTML
+        </text>
+
+        <text x="390" y="261"
+              font-size="13"
+              text-anchor="end"
+              fill="#f8f8f2">
+          0.09%
+        </text>
+        
+        <text x="25" y="292"
+              font-size="11" fill="#f8f8f2">
+          Other languages: 0.08%
+        </text>
+        
+  </g>
+</svg>
