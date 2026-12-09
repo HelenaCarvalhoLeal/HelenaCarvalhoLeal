@@ -1,5 +1,6 @@
 
 import os
+import math
 import requests
 
 from pathlib import Path
@@ -20,8 +21,10 @@ ICON = "#bd93f9"
 BORDER = "#44475a"
 MUTED = "#a9a9b8"
 WARNING = "#f1fa8c"
+RANK_COLOR = "#ff79c6"
 
 
+# GitHub API
 def graphql(query, variables):
 
     response = requests.post(
@@ -44,6 +47,120 @@ def graphql(query, variables):
         raise RuntimeError(result["errors"])
 
     return result["data"]
+
+
+# GitHub Readme Stats rank algorithm
+# Adapted from:
+# https://github.com/anuraghazra/github-readme-stats
+# src/calculateRank.js
+
+
+def exponential_cdf(x):
+    return 1 - 2 ** (-x)
+
+
+def log_normal_cdf(x):
+    return x / (1 + x)
+
+
+def calculate_rank(
+    commits,
+    prs,
+    issues,
+    reviews,
+    stars,
+    followers,
+    all_commits=False
+):
+
+    commits_median = 1000 if all_commits else 250
+    commits_weight = 2
+
+    prs_median = 50
+    prs_weight = 3
+
+    issues_median = 25
+    issues_weight = 1
+
+    reviews_median = 2
+    reviews_weight = 1
+
+    stars_median = 50
+    stars_weight = 4
+
+    followers_median = 10
+    followers_weight = 1
+
+    total_weight = (
+        commits_weight
+        + prs_weight
+        + issues_weight
+        + reviews_weight
+        + stars_weight
+        + followers_weight
+    )
+
+    weighted_score = (
+        commits_weight
+        * exponential_cdf(commits / commits_median)
+
+        + prs_weight
+        * exponential_cdf(prs / prs_median)
+
+        + issues_weight
+        * exponential_cdf(issues / issues_median)
+
+        + reviews_weight
+        * exponential_cdf(reviews / reviews_median)
+
+        + stars_weight
+        * log_normal_cdf(stars / stars_median)
+
+        + followers_weight
+        * log_normal_cdf(followers / followers_median)
+    )
+
+    percentile = 100 * (
+        1 - weighted_score / total_weight
+    )
+
+    thresholds = [
+        1,
+        12.5,
+        25,
+        37.5,
+        50,
+        62.5,
+        75,
+        87.5,
+        100
+    ]
+
+    levels = [
+        "S",
+        "A+",
+        "A",
+        "A-",
+        "B+",
+        "B",
+        "B-",
+        "C+",
+        "C"
+    ]
+
+    level = "C"
+
+    for threshold, candidate in zip(
+        thresholds,
+        levels
+    ):
+
+        if percentile <= threshold:
+
+            level = candidate
+            break
+
+    return level, percentile
 
 
 # Fetch GitHub statistics
@@ -138,6 +255,58 @@ while True:
     cursor = repositories["pageInfo"]["endCursor"]
 
 
+# Extract statistics
+total_prs = user["pullRequests"]["totalCount"]
+
+merged_prs = user["mergedPRs"]["totalCount"]
+
+total_issues = user["issues"]["totalCount"]
+
+total_followers = user["followers"]["totalCount"]
+
+contributions = user["contributionsCollection"]
+
+total_commits = contributions[
+    "totalCommitContributions"
+]
+
+total_reviews = contributions[
+    "totalPullRequestReviewContributions"
+]
+
+total_contributions = contributions[
+    "contributionCalendar"
+]["totalContributions"]
+
+merge_rate = (
+    merged_prs / total_prs * 100
+    if total_prs else 0
+)
+
+
+# Calculate GitHub Rank
+rank_level, rank_percentile = calculate_rank(
+    commits=total_commits,
+    prs=total_prs,
+    issues=total_issues,
+    reviews=total_reviews,
+    stars=total_stars,
+    followers=total_followers,
+    all_commits=False
+)
+
+print(
+    f"GitHub Rank: {rank_level}",
+    flush=True
+)
+
+print(
+    f"Estimated rank percentile: "
+    f"{rank_percentile:.2f}",
+    flush=True
+)
+
+
 # Analyze source code using cloc
 print(
     "Starting source code analysis...",
@@ -167,18 +336,22 @@ def create_svg(width, height, title, content):
 
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="{width}" height="{height}"
+     width="{width}"
+     height="{height}"
      viewBox="0 0 {width} {height}">
 
-  <rect x="0.5" y="0.5"
-        width="{width - 1}" height="{height - 1}"
+  <rect x="0.5"
+        y="0.5"
+        width="{width - 1}"
+        height="{height - 1}"
         rx="8"
         fill="{BACKGROUND}"
         stroke="{BORDER}"/>
 
   <g font-family="Segoe UI, Arial, sans-serif">
 
-    <text x="25" y="36"
+    <text x="25"
+          y="36"
           font-size="19"
           font-weight="600"
           fill="{TITLE}">
@@ -193,22 +366,89 @@ def create_svg(width, height, title, content):
 """
 
 
+# Generate rank circle
+def create_rank_circle(
+    level,
+    percentile,
+    cx=422,
+    cy=173,
+    radius=57
+):
+
+    circumference = 2 * math.pi * radius
+
+    progress = max(
+        0,
+        min(1, (100 - percentile) / 100)
+    )
+
+    dash_offset = circumference * (
+        1 - progress
+    )
+
+    return f"""
+
+    <!-- Rank circle background -->
+    <circle
+        cx="{cx}"
+        cy="{cy}"
+        r="{radius}"
+        fill="none"
+        stroke="{RANK_COLOR}"
+        stroke-opacity="0.17"
+        stroke-width="8"
+    />
+
+    <!-- Rank circle progress -->
+    <circle
+        cx="{cx}"
+        cy="{cy}"
+        r="{radius}"
+        fill="none"
+        stroke="{RANK_COLOR}"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-dasharray="{circumference:.4f}"
+        stroke-dashoffset="{dash_offset:.4f}"
+        transform="rotate(-90 {cx} {cy})"
+    />
+
+    <!-- Rank letter -->
+    <text
+        x="{cx}"
+        y="{cy + 12}"
+        font-size="39"
+        font-weight="700"
+        text-anchor="middle"
+        fill="{TEXT}">
+        {escape(level)}
+    </text>
+
+    <!-- Rank label -->
+    <text
+        x="{cx}"
+        y="{cy + radius + 27}"
+        font-size="12"
+        font-weight="600"
+        text-anchor="middle"
+        fill="{MUTED}">
+        Activity Rank
+    </text>
+
+    <!-- Methodology label -->
+    <text
+        x="{cx}"
+        y="{cy + radius + 44}"
+        font-size="9"
+        text-anchor="middle"
+        fill="{MUTED}">
+        Readme Stats model
+    </text>
+
+    """
+
+
 # Generate statistics card
-total_prs = user["pullRequests"]["totalCount"]
-
-merged_prs = user["mergedPRs"]["totalCount"]
-
-merge_rate = (
-    merged_prs / total_prs * 100
-    if total_prs else 0
-)
-
-contributions = user["contributionsCollection"]
-
-total_contributions = contributions[
-    "contributionCalendar"
-]["totalContributions"]
-
 stats = [
     (
         "Total Stars Earned",
@@ -224,11 +464,11 @@ stats = [
     ),
     (
         "Total Issues",
-        user["issues"]["totalCount"]
+        total_issues
     ),
     (
         "PR Reviews (Last 12 Months)",
-        contributions["totalPullRequestReviewContributions"]
+        total_reviews
     ),
     (
         "Merged Pull Requests",
@@ -248,7 +488,7 @@ stats = [
     ),
     (
         "Followers",
-        user["followers"]["totalCount"]
+        total_followers
     )
 ]
 
@@ -265,6 +505,7 @@ for i, (label, value) in enumerate(stats):
     )
 
     stats_content += f"""
+
     <circle cx="29"
             cy="{y - 5}"
             r="4"
@@ -277,7 +518,7 @@ for i, (label, value) in enumerate(stats):
       {escape(label)}
     </text>
 
-    <text x="390"
+    <text x="320"
           y="{y}"
           font-size="13"
           font-weight="600"
@@ -285,8 +526,18 @@ for i, (label, value) in enumerate(stats):
           fill="{TEXT}">
       {escape(formatted_value)}
     </text>
+
     """
 
+
+# Add rank circle to stats card
+stats_content += create_rank_circle(
+    rank_level,
+    rank_percentile
+)
+
+
+# Stats card footer
 scope_label = (
     "Authorized public and private data"
     if analysis_info["includes_private"]
@@ -294,16 +545,20 @@ scope_label = (
 )
 
 stats_content += f"""
+
 <text x="25"
       y="318"
       font-size="11"
       fill="{MUTED}">
   {escape(scope_label)}
 </text>
+
 """
 
+
+# Wider card to accommodate the rank circle
 stats_svg = create_svg(
-    420,
+    520,
     355,
     "Helena's GitHub Stats",
     stats_content
@@ -321,21 +576,23 @@ langs_content = ""
 
 bar_x = 25
 bar_y = 60
-bar_width = 370
+bar_width = 470
 bar_height = 12
 
 current_x = bar_x
 
 if total_lines > 0:
 
-    # Background represents remaining languages
+    # Background for remaining languages
     langs_content += f"""
+
     <rect x="{bar_x}"
           y="{bar_y}"
           width="{bar_width}"
           height="{bar_height}"
           rx="5"
           fill="{BORDER}"/>
+
     """
 
     # Stacked language bar
@@ -349,11 +606,13 @@ if total_lines > 0:
         )
 
         langs_content += f"""
+
         <rect x="{current_x:.2f}"
               y="{bar_y}"
               width="{width:.2f}"
               height="{bar_height}"
               fill="{color}"/>
+
         """
 
         current_x += width
@@ -371,6 +630,7 @@ if total_lines > 0:
         y = 100 + i * 23
 
         langs_content += f"""
+
         <circle cx="32"
                 cy="{y - 5}"
                 r="5"
@@ -383,15 +643,17 @@ if total_lines > 0:
           {escape(name)}
         </text>
 
-        <text x="390"
+        <text x="495"
               y="{y}"
               font-size="13"
               text-anchor="end"
               fill="{TEXT}">
           {percentage:.2f}%
         </text>
+
         """
 
+    # Calculate remaining languages
     others = 100 * (
         total_lines - sum(
             lines for _, lines in top_languages
@@ -401,21 +663,26 @@ if total_lines > 0:
     if others > 0.005:
 
         langs_content += f"""
+
         <text x="25"
               y="282"
               font-size="11"
               fill="{MUTED}">
           Other languages: {others:.2f}%
         </text>
+
         """
 
+    # Total source lines
     langs_content += f"""
+
     <text x="25"
           y="300"
           font-size="11"
           fill="{TEXT}">
       Total source lines: {total_lines:,}
     </text>
+
     """
 
     analyzed = analysis_info["analyzed"]
@@ -429,14 +696,17 @@ if total_lines > 0:
     )
 
     langs_content += f"""
+
     <text x="25"
           y="317"
           font-size="11"
           fill="{MUTED}">
       {escape(coverage_label)}
     </text>
+
     """
 
+    # Analysis scope and warnings
     if analysis_info["partial"]:
 
         footer = "Partial analysis - some data excluded"
@@ -453,27 +723,33 @@ if total_lines > 0:
         footer_color = MUTED
 
     langs_content += f"""
+
     <text x="25"
           y="335"
           font-size="11"
           fill="{footer_color}">
       {escape(footer)}
     </text>
+
     """
 
 else:
 
     langs_content = f"""
+
     <text x="25"
           y="100"
           font-size="14"
           fill="{TEXT}">
       No language data available.
     </text>
+
     """
 
+
+# Match statistics card dimensions
 langs_svg = create_svg(
-    420,
+    520,
     355,
     "Languages by Lines of Code",
     langs_content
@@ -491,6 +767,7 @@ Path("github-top-langs.svg").write_text(
     encoding="utf-8"
 )
 
+
 print(
     "GitHub stats generated successfully!",
     flush=True
@@ -498,5 +775,10 @@ print(
 
 print(
     "GitHub top languages generated successfully!",
+    flush=True
+)
+
+print(
+    f"Final rank: {rank_level}",
     flush=True
 )
