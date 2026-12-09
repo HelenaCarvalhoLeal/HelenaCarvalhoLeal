@@ -1,9 +1,9 @@
 
 import os
 import requests
-from collections import defaultdict
 from pathlib import Path
 from html import escape
+from count_languages import get_language_stats
 
 USERNAME = "HelenaCarvalhoLeal"
 TOKEN = os.environ["GITHUB_TOKEN"]
@@ -19,6 +19,7 @@ BORDER = "#44475a"
 
 
 def graphql(query, variables):
+
     response = requests.post(
         API_URL,
         headers={
@@ -67,9 +68,9 @@ query($username: String!) {
       totalPullRequestReviewContributions
       restrictedContributionsCount
       contributionCalendar {
-          totalContributions
+        totalContributions
+      }
     }
-}
   }
 }
 """
@@ -80,7 +81,7 @@ user = graphql(
 )["user"]
 
 
-# Fetch repositories and programming languages
+# Fetch accessible repositories
 repos_query = """
 query($username: String!, $cursor: String) {
   user(login: $username) {
@@ -88,7 +89,6 @@ query($username: String!, $cursor: String) {
       first: 100
       after: $cursor
       ownerAffiliations: OWNER
-      privacy: PUBLIC
       isFork: false
     ) {
       pageInfo {
@@ -97,28 +97,18 @@ query($username: String!, $cursor: String) {
       }
       nodes {
         stargazerCount
-        languages(first: 100) {
-          edges {
-            size
-            node {
-              name
-              color
-            }
-          }
-        }
       }
     }
   }
 }
 """
 
-languages = defaultdict(int)
-language_colors = {}
 total_stars = 0
 total_repositories = 0
 cursor = None
 
 while True:
+
     repositories = graphql(
         repos_query,
         {
@@ -128,16 +118,9 @@ while True:
     )["user"]["repositories"]
 
     for repo in repositories["nodes"]:
+
         total_repositories += 1
         total_stars += repo["stargazerCount"]
-
-        for edge in repo["languages"]["edges"]:
-            name = edge["node"]["name"]
-
-            languages[name] += edge["size"]
-            language_colors[name] = (
-                edge["node"]["color"] or "#858585"
-            )
 
     if not repositories["pageInfo"]["hasNextPage"]:
         break
@@ -145,8 +128,31 @@ while True:
     cursor = repositories["pageInfo"]["endCursor"]
 
 
+# Analyze source code using cloc
+# Jupyter Notebooks are converted into their actual languages.
+print("Starting source code analysis...")
+
+languages, language_colors = get_language_stats(
+    USERNAME,
+    TOKEN
+)
+
+total_lines = sum(languages.values())
+
+print(f"Total source code lines: {total_lines:,}")
+print(f"Languages detected: {len(languages)}")
+
+for language, lines in sorted(
+    languages.items(),
+    key=lambda item: item[1],
+    reverse=True
+):
+    print(f"{language}: {lines:,} lines")
+
+
 # Shared SVG structure
 def create_svg(width, height, title, content):
+
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg"
      width="{width}" height="{height}"
@@ -184,28 +190,59 @@ merge_rate = (
 contributions = user["contributionsCollection"]
 
 stats = [
-    ("Total Stars Earned", total_stars),
-    ("Contributions (Last 12 Months)",
-     contributions["contributionCalendar"]["totalContributions"]),
-    ("Total Pull Requests", total_prs),
-    ("Total Issues", user["issues"]["totalCount"]),
-    ("PR Reviews (Last 12 Months)",
-     contributions["totalPullRequestReviewContributions"]),
-    ("Merged Pull Requests", merged_prs),
-    ("PR Merge Rate", f"{merge_rate:.1f}%"),
-    ("Contributed Repositories",
-     user["repositoriesContributedTo"]["totalCount"]),
-    ("Public Non-Fork Repositories", total_repositories),
-    ("Followers", user["followers"]["totalCount"])
+    (
+        "Total Stars Earned",
+        total_stars
+    ),
+    (
+        "Contributions (Last 12 Months)",
+        contributions["contributionCalendar"][
+            "totalContributions"
+        ]
+    ),
+    (
+        "Total Pull Requests",
+        total_prs
+    ),
+    (
+        "Total Issues",
+        user["issues"]["totalCount"]
+    ),
+    (
+        "PR Reviews (Last 12 Months)",
+        contributions["totalPullRequestReviewContributions"]
+    ),
+    (
+        "Merged Pull Requests",
+        merged_prs
+    ),
+    (
+        "PR Merge Rate",
+        f"{merge_rate:.1f}%"
+    ),
+    (
+        "Contributed Repositories",
+        user["repositoriesContributedTo"]["totalCount"]
+    ),
+    (
+        "Accessible Non-Fork Repositories",
+        total_repositories
+    ),
+    (
+        "Followers",
+        user["followers"]["totalCount"]
+    )
 ]
 
 stats_content = ""
 
 for i, (label, value) in enumerate(stats):
+
     y = 68 + i * 23
 
     formatted_value = (
-        f"{value:,}" if isinstance(value, int)
+        f"{value:,}"
+        if isinstance(value, int)
         else str(value)
     )
 
@@ -235,22 +272,16 @@ stats_svg = create_svg(
     stats_content
 )
 
-Path("github-stats.svg").write_text(
-    stats_svg,
-    encoding="utf-8"
-)
 
-
-# Generate top languages card
+# Generate languages card
 top_languages = sorted(
     languages.items(),
     key=lambda item: item[1],
     reverse=True
 )[:8]
 
-total_bytes = sum(languages.values())
-
 langs_content = ""
+
 bar_x = 25
 bar_y = 60
 bar_width = 370
@@ -258,9 +289,9 @@ bar_height = 12
 
 current_x = bar_x
 
-if total_bytes > 0:
+if total_lines > 0:
 
-    # Background represents languages outside the top 8
+    # Background for remaining languages
     langs_content += f"""
     <rect x="{bar_x}" y="{bar_y}"
           width="{bar_width}" height="{bar_height}"
@@ -268,9 +299,10 @@ if total_bytes > 0:
     """
 
     # Stacked language bar
-    for name, size in top_languages:
-        width = size / total_bytes * bar_width
-        color = language_colors[name]
+    for name, lines in top_languages:
+
+        width = lines / total_lines * bar_width
+        color = language_colors.get(name, "#858585")
 
         langs_content += f"""
         <rect x="{current_x:.2f}" y="{bar_y}"
@@ -281,9 +313,11 @@ if total_bytes > 0:
         current_x += width
 
     # Language legend
-    for i, (name, size) in enumerate(top_languages):
-        percentage = size / total_bytes * 100
-        color = language_colors[name]
+    for i, (name, lines) in enumerate(top_languages):
+
+        percentage = lines / total_lines * 100
+        color = language_colors.get(name, "#858585")
+
         y = 100 + i * 23
 
         langs_content += f"""
@@ -305,20 +339,29 @@ if total_bytes > 0:
         """
 
     others = 100 * (
-        total_bytes - sum(
-            size for _, size in top_languages
+        total_lines - sum(
+            lines for _, lines in top_languages
         )
-    ) / total_bytes
+    ) / total_lines
 
     if others > 0.005:
+
         langs_content += f"""
-        <text x="25" y="292"
+        <text x="25" y="282"
               font-size="11" fill="{TEXT}">
           Other languages: {others:.2f}%
         </text>
         """
 
+    langs_content += f"""
+    <text x="25" y="299"
+          font-size="11" fill="{TEXT}">
+      Total source lines: {total_lines:,}
+    </text>
+    """
+
 else:
+
     langs_content = f"""
     <text x="25" y="100"
           font-size="14"
@@ -330,8 +373,15 @@ else:
 langs_svg = create_svg(
     420,
     310,
-    "Most Used Languages",
+    "Languages by Lines of Code",
     langs_content
+)
+
+
+# Save both cards
+Path("github-stats.svg").write_text(
+    stats_svg,
+    encoding="utf-8"
 )
 
 Path("github-top-langs.svg").write_text(
