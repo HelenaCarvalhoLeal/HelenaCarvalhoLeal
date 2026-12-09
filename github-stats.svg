@@ -41,7 +41,7 @@
     <text x="43" y="91"
           font-size="13"
           fill="#f8f8f2">
-      Commits (Last 12 Months)
+      Contributions (Last 12 Months)
     </text>
 
     <text x="390" y="91"
@@ -49,7 +49,7 @@
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      57
+      577
     </text>
     
     <circle cx="29" cy="109"
