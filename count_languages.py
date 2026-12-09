@@ -275,13 +275,21 @@ def get_language_stats(username, token):
 
     repositories = []
 
-    url = "https://api.github.com/user/repos"
-
-    params = {
-        "per_page": 100,
-        "visibility": "all",
-        "affiliation": "owner",
-    }
+    if token.startswith("ghs_"):
+        url = f"https://api.github.com/users/{username}/repos"
+    
+        params = {
+            "per_page": 100,
+            "type": "owner",
+        }
+    else:
+        url = "https://api.github.com/user/repos"
+    
+        params = {
+            "per_page": 100,
+            "visibility": "all",
+            "affiliation": "owner",
+        }
 
     while url:
 
