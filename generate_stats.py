@@ -185,8 +185,8 @@ contributions = user["contributionsCollection"]
 
 stats = [
     ("Total Stars Earned", total_stars),
-    ("Commits (Last 12 Months)",
-     contributions["totalCommitContributions"]),
+    ("Contributions (Last 12 Months)",
+     contributions["contributionCalendar"]["totalContributions"]),
     ("Total Pull Requests", total_prs),
     ("Total Issues", user["issues"]["totalCount"]),
     ("PR Reviews (Last 12 Months)",
