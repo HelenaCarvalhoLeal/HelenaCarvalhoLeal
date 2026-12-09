@@ -31,5 +31,7 @@
 	<img height="267em" src="https://github-readme-stats.vercel.app/api/top-langs?username=HelenaCarvalhoLeal&layout=compact&theme=dracula&langs_count=8&card_width=320" />
 </div>
 
-[![Gráfico de Atividade](https://github-readme-activity-graph.vercel.app/graph?username=HelenaCarvalhoLeal&bg_color=2c2c34&color=ff91a4&line=b13583&point=ff9494&area=true&&hide_border=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
+<p align="center">
+  <img src="./github-activity.svg" alt="Gráfico de Atividade" width="100%" />
+</p>
 
