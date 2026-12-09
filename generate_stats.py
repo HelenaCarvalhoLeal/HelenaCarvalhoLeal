@@ -65,7 +65,11 @@ query($username: String!) {
     contributionsCollection {
       totalCommitContributions
       totalPullRequestReviewContributions
+      restrictedContributionsCount
+      contributionCalendar {
+          totalContributions
     }
+}
   }
 }
 """
