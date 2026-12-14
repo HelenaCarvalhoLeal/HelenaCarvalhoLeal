@@ -35,63 +35,63 @@
 
         <rect x="25.00"
               y="60"
-              width="147.85"
+              width="158.66"
               height="12"
               fill="#3572A5"/>
 
         
 
-        <rect x="172.85"
+        <rect x="183.66"
               y="60"
-              width="77.75"
+              width="75.14"
               height="12"
               fill="#563d7c"/>
 
         
 
-        <rect x="250.59"
+        <rect x="258.80"
               y="60"
-              width="66.95"
+              width="64.70"
               height="12"
               fill="#41b883"/>
 
         
 
-        <rect x="317.54"
+        <rect x="323.50"
               y="60"
-              width="59.72"
+              width="57.72"
               height="12"
               fill="#3178c6"/>
 
         
 
-        <rect x="377.26"
+        <rect x="381.22"
               y="60"
-              width="47.22"
+              width="45.63"
               height="12"
               fill="#f1e05a"/>
 
         
 
-        <rect x="424.48"
+        <rect x="426.85"
               y="60"
-              width="44.92"
+              width="43.41"
               height="12"
               fill="#e34c26"/>
 
         
 
-        <rect x="469.40"
+        <rect x="470.26"
               y="60"
-              width="13.73"
+              width="13.27"
               height="12"
               fill="#b07219"/>
 
         
 
-        <rect x="483.12"
+        <rect x="483.52"
               y="60"
-              width="3.59"
+              width="3.47"
               height="12"
               fill="#858585"/>
 
@@ -114,7 +114,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          31.46%
+          33.76%
         </text>
 
         
@@ -136,7 +136,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          16.54%
+          15.99%
         </text>
 
         
@@ -158,7 +158,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          14.24%
+          13.77%
         </text>
 
         
@@ -180,7 +180,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          12.71%
+          12.28%
         </text>
 
         
@@ -202,7 +202,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          10.05%
+          9.71%
         </text>
 
         
@@ -224,7 +224,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          9.56%
+          9.24%
         </text>
 
         
@@ -246,7 +246,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          2.92%
+          2.82%
         </text>
 
         
@@ -268,7 +268,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          0.76%
+          0.74%
         </text>
 
         
@@ -277,7 +277,7 @@
               y="282"
               font-size="11"
               fill="#a9a9b8">
-          Other languages: 1.76%
+          Other languages: 1.70%
         </text>
 
         
@@ -286,7 +286,7 @@
           y="300"
           font-size="11"
           fill="#f8f8f2">
-      Total source lines: 38,351
+      Total source lines: 39,683
     </text>
 
     
@@ -295,7 +295,7 @@
           y="317"
           font-size="11"
           fill="#a9a9b8">
-      Repositories analyzed: 25/27
+      Repositories analyzed: 26/27
     </text>
 
     
