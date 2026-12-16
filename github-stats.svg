@@ -65,7 +65,7 @@
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      587
+      589
     </text>
 
     
@@ -226,7 +226,7 @@
           font-weight="600"
           text-anchor="end"
           fill="#f8f8f2">
-      28
+      29
     </text>
 
     
@@ -275,7 +275,7 @@
         stroke-width="8"
         stroke-linecap="round"
         stroke-dasharray="358.1416"
-        stroke-dashoffset="259.7567"
+        stroke-dashoffset="259.7230"
         transform="rotate(-90 422 173)"
     />
 
