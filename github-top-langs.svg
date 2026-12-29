@@ -35,65 +35,65 @@
 
         <rect x="25.00"
               y="60"
-              width="172.99"
+              width="169.88"
               height="12"
               fill="#3572A5"/>
 
         
 
-        <rect x="197.99"
+        <rect x="194.88"
               y="60"
-              width="71.68"
+              width="61.69"
+              height="12"
+              fill="#3D6117"/>
+
+        
+
+        <rect x="256.57"
+              y="60"
+              width="57.54"
               height="12"
               fill="#563d7c"/>
 
         
 
-        <rect x="269.67"
+        <rect x="314.11"
               y="60"
-              width="61.73"
+              width="49.55"
               height="12"
               fill="#41b883"/>
 
         
 
-        <rect x="331.39"
+        <rect x="363.66"
               y="60"
-              width="55.06"
+              width="44.20"
               height="12"
               fill="#3178c6"/>
 
         
 
-        <rect x="386.45"
+        <rect x="407.86"
               y="60"
-              width="43.53"
+              width="34.95"
               height="12"
               fill="#f1e05a"/>
 
         
 
-        <rect x="429.99"
+        <rect x="442.81"
               y="60"
-              width="41.41"
+              width="33.24"
               height="12"
               fill="#e34c26"/>
 
         
 
-        <rect x="471.40"
+        <rect x="476.05"
               y="60"
-              width="12.65"
+              width="10.16"
               height="12"
               fill="#b07219"/>
-
-        
-
-        <rect x="484.05"
-              y="60"
-              width="3.31"
-              height="12"
-              fill="#858585"/>
 
         
 
@@ -114,7 +114,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          36.81%
+          36.15%
         </text>
 
         
@@ -122,13 +122,13 @@
         <circle cx="32"
                 cy="118"
                 r="5"
-                fill="#563d7c"/>
+                fill="#3D6117"/>
 
         <text x="47"
               y="123"
               font-size="13"
               fill="#f8f8f2">
-          CSS
+          LaTeX
         </text>
 
         <text x="495"
@@ -136,7 +136,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          15.25%
+          13.12%
         </text>
 
         
@@ -144,13 +144,13 @@
         <circle cx="32"
                 cy="141"
                 r="5"
-                fill="#41b883"/>
+                fill="#563d7c"/>
 
         <text x="47"
               y="146"
               font-size="13"
               fill="#f8f8f2">
-          Vue
+          CSS
         </text>
 
         <text x="495"
@@ -158,7 +158,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          13.13%
+          12.24%
         </text>
 
         
@@ -166,13 +166,13 @@
         <circle cx="32"
                 cy="164"
                 r="5"
-                fill="#3178c6"/>
+                fill="#41b883"/>
 
         <text x="47"
               y="169"
               font-size="13"
               fill="#f8f8f2">
-          TypeScript
+          Vue
         </text>
 
         <text x="495"
@@ -180,7 +180,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          11.71%
+          10.54%
         </text>
 
         
@@ -188,13 +188,13 @@
         <circle cx="32"
                 cy="187"
                 r="5"
-                fill="#f1e05a"/>
+                fill="#3178c6"/>
 
         <text x="47"
               y="192"
               font-size="13"
               fill="#f8f8f2">
-          JavaScript
+          TypeScript
         </text>
 
         <text x="495"
@@ -202,7 +202,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          9.26%
+          9.40%
         </text>
 
         
@@ -210,13 +210,13 @@
         <circle cx="32"
                 cy="210"
                 r="5"
-                fill="#e34c26"/>
+                fill="#f1e05a"/>
 
         <text x="47"
               y="215"
               font-size="13"
               fill="#f8f8f2">
-          HTML
+          JavaScript
         </text>
 
         <text x="495"
@@ -224,7 +224,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          8.81%
+          7.44%
         </text>
 
         
@@ -232,13 +232,13 @@
         <circle cx="32"
                 cy="233"
                 r="5"
-                fill="#b07219"/>
+                fill="#e34c26"/>
 
         <text x="47"
               y="238"
               font-size="13"
               fill="#f8f8f2">
-          Java
+          HTML
         </text>
 
         <text x="495"
@@ -246,7 +246,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          2.69%
+          7.07%
         </text>
 
         
@@ -254,13 +254,13 @@
         <circle cx="32"
                 cy="256"
                 r="5"
-                fill="#858585"/>
+                fill="#b07219"/>
 
         <text x="47"
               y="261"
               font-size="13"
               fill="#f8f8f2">
-          JSX
+          Java
         </text>
 
         <text x="495"
@@ -268,7 +268,7 @@
               font-size="13"
               text-anchor="end"
               fill="#f8f8f2">
-          0.70%
+          2.16%
         </text>
 
         
@@ -277,7 +277,7 @@
               y="282"
               font-size="11"
               fill="#a9a9b8">
-          Other languages: 1.63%
+          Other languages: 1.87%
         </text>
 
         
@@ -286,7 +286,7 @@
           y="300"
           font-size="11"
           fill="#f8f8f2">
-      Total source lines: 41,597
+      Total source lines: 51,818
     </text>
 
     
@@ -295,7 +295,7 @@
           y="317"
           font-size="11"
           fill="#a9a9b8">
-      Repositories analyzed: 27/28
+      Repositories analyzed: 28/29
     </text>
 
     
